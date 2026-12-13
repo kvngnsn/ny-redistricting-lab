@@ -29,7 +29,7 @@ def main():
                 for row in csv.DictReader(f):replay[int(row['block_index'])]=int(row['district_zero_based'])
             assert np.array_equal(replay,assignment),'Checkpoint replay mismatch'
         else:assert np.array_equal(assignment,inputs['baseline'])
-        if plan['id'] in ['candidate','statewide']:assert all(d['votes'][-1][0]>d['votes'][-1][1] for d in actual['districts'])
+        if plan['id'] in ['candidate','statewide','uniform_bold','uniform_ca2','uniform_tight']:assert all(d['votes'][-1][0]>d['votes'][-1][1] for d in actual['districts'])
         if plan['id']=='statewide':
             report=json.loads((ROOT/'research/equalization/result.json').read_text())
             counts=np.array([d['votes'][-1] for d in actual['districts']]);margins=(counts[:,0]-counts[:,1])/counts[:,:2].sum(axis=1)

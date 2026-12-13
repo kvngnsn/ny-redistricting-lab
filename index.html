@@ -18,7 +18,14 @@
     <aside class="controls-panel" id="controls" aria-label="Map controls and districts">
       <div class="panel-intro"><h1>26 districts.<br> One statewide target.</h1><p>Target the statewide vote in every district. Compare the search with earlier maps and elections.</p></div>
       <div class="control-fields">
-        <label for="plan">District plan</label><select id="plan" disabled></select>
+        <span class="tier-label">Clean-Uniform tiers</span>
+        <div id="tier-toggle" class="tier-toggle" role="group" aria-label="Quick plan tier toggle">
+          <button data-plan="uniform_bold" aria-pressed="false" title="Cleanest whole-town CA-2 geometry (PP 0.166)">Bold</button>
+          <button data-plan="uniform_ca2" class="active" aria-pressed="true" title="Hero CA-2 tier (D+7.1%+ everywhere)">CA-2 7%+</button>
+          <button data-plan="uniform_tight" aria-pressed="false" title="Tightest statewide-margin cluster (D+7.3%+)">Tight 7%+</button>
+          <button data-plan="reference" aria-pressed="false" title="2024 official adopted map">Adopted</button>
+        </div>
+        <label for="plan">All district plans</label><select id="plan" disabled></select>
         <label for="election">Election</label><select id="election" disabled></select>
         <div class="swing-heading"><label for="swing">D vote-share swing</label><output id="swing-output" for="swing">0.0 pp</output></div>
         <input type="range" id="swing" min="-10" max="10" value="0" step="0.5" aria-describedby="swing-help" />

@@ -6,4 +6,4 @@ dist/
 __pycache__/
 *.pyc
 .env*
-qa/
+/qa/
